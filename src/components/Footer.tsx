@@ -8,7 +8,7 @@ const half = Math.ceil(products.length / 2);
 
 export default function Footer() {
   return (
-    <footer className="dark-section grain grain-invert relative overflow-hidden pb-16 lg:pb-0">
+    <footer className="dark-section grain grain-invert relative overflow-hidden pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="container-grid relative z-10">
         {/* Closing call to action */}
         <div className="grid grid-cols-1 gap-10 border-b border-rule py-16 md:grid-cols-12 md:py-24">

@@ -10,8 +10,7 @@ export const business = {
   gst: "29AFYPL7766H2ZC",
   addressLine1: "The General Materials Corporation",
   addressLine2: "Bengaluru, Karnataka, India",
-  logoUrl:
-    "https://5.imimg.com/data5/SELLER/Logo/2023/2/GU/MC/QA/123133381/tgmc-new.jpg",
+  logoUrl: "/logo.png",
   indiamartUrl: "https://www.indiamart.com/thegeneralmaterials-corporation/",
   establishedYear: 2021,
   legalStatus: "Proprietorship",

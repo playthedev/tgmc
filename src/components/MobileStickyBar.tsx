@@ -2,7 +2,10 @@ import { business, telLink, waLink } from "@/lib/business";
 
 export default function MobileStickyBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-rule bg-paper/95 backdrop-blur-md lg:hidden">
+    <div
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-rule bg-paper/95 backdrop-blur-md lg:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
       <a
         href={telLink()}
         className="flex items-center justify-center gap-2.5 border-r border-rule py-4 font-mono text-xs uppercase tracking-[0.12em] text-ink"

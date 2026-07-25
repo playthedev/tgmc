@@ -45,7 +45,7 @@ export default function HardnessScale() {
 
   return (
     <div ref={ref} className="w-full">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-col gap-1 xs:flex-row xs:items-baseline xs:justify-between xs:gap-4">
         <p className="label-mono text-grey">Hardness · mg/l as CaCO₃</p>
         <p className="label-mono text-grey">BIS acceptable limit 200</p>
       </div>
@@ -96,13 +96,16 @@ export default function HardnessScale() {
         />
       </div>
 
-      <div className="relative mt-2 h-5">
+      <div className="relative mt-2 h-8 xs:h-5">
         <motion.p
           initial={{ opacity: 0, y: 6 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: EASE, delay: 1.25 }}
-          style={{ left: `${pct(TYPICAL_FROM)}%` }}
-          className="label-mono absolute whitespace-nowrap text-ink"
+          style={{
+            left: `${pct(TYPICAL_FROM)}%`,
+            maxWidth: `calc(100% - ${pct(TYPICAL_FROM)}%)`,
+          }}
+          className="label-mono absolute leading-snug text-ink xs:whitespace-nowrap"
         >
           Typical Bengaluru borewell — 300 to{" "}
           <span className="tnum">{Math.round(readout)}</span>

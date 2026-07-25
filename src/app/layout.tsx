@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import Header from "@/components/Header";
@@ -55,6 +55,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f6f4ef",
+};
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -64,8 +71,8 @@ const localBusinessSchema = {
     "Supplier and installer of water softeners, sand filters, RO systems, heat pumps, pumps and pumping equipment in Bengaluru.",
   telephone: `+${business.phoneE164}`,
   taxID: business.gst,
-  logo: business.logoUrl,
-  image: business.logoUrl,
+  logo: new URL(business.logoUrl, "https://www.tgmcbengaluru.com").toString(),
+  image: new URL(business.logoUrl, "https://www.tgmcbengaluru.com").toString(),
   foundingDate: String(business.establishedYear),
   address: {
     "@type": "PostalAddress",
