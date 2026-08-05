@@ -5,11 +5,12 @@ export const business = {
   shortName: "TGMC",
   tagline: "Water Softeners, Filtration & Pumping Systems",
   city: "Bengaluru",
-  phoneDisplay: "+91 80482 03826",
-  phoneE164: "918048203826",
+  phoneDisplay: "+91 99647 50573",
+  phoneE164: "919964750573",
+  email: "infothegmc@gmail.com",
   gst: "29AFYPL7766H2ZC",
   addressLine1: "The General Materials Corporation",
-  addressLine2: "Bengaluru, Karnataka, India",
+  addressLine2: "C N Palya, Bengaluru, Karnataka",
   logoUrl: "/logo.png",
   indiamartUrl: "https://www.indiamart.com/thegeneralmaterials-corporation/",
   establishedYear: 2021,
@@ -58,7 +59,7 @@ export const business = {
     { value: 24, suffix: "hr", label: "Service response window", decimals: 0 },
   ],
   mapsEmbedSrc:
-    "https://www.google.com/maps?q=Bengaluru,Karnataka&output=embed",
+    "https://www.google.com/maps?q=C+N+Palya,Bengaluru,Karnataka&output=embed",
 } as const;
 
 export function waLink(message: string): string {
@@ -67,4 +68,8 @@ export function waLink(message: string): string {
 
 export function telLink(): string {
   return `tel:+${business.phoneE164}`;
+}
+
+export function mailLink(): string {
+  return `mailto:${business.email}`;
 }

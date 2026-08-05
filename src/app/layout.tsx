@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | The General Materials Corporation",
   },
   description:
-    "Supplier and installer of water softeners, sand filters, RO systems, heat pumps and pumping equipment across Bengaluru. GST verified, IndiaMART Verified Supplier. Call +91 80482 03826.",
+    "Supplier and installer of water softeners, sand filters, RO systems, heat pumps and pumping equipment across Bengaluru. GST verified, IndiaMART Verified Supplier. Call +91 99647 50573.",
   keywords: [
     "water softener dealers in Bengaluru",
     "RO system installation Bengaluru",
@@ -70,12 +70,14 @@ const localBusinessSchema = {
   description:
     "Supplier and installer of water softeners, sand filters, RO systems, heat pumps, pumps and pumping equipment in Bengaluru.",
   telephone: `+${business.phoneE164}`,
+  email: business.email,
   taxID: business.gst,
   logo: new URL(business.logoUrl, "https://www.tgmcbengaluru.com").toString(),
   image: new URL(business.logoUrl, "https://www.tgmcbengaluru.com").toString(),
   foundingDate: String(business.establishedYear),
   address: {
     "@type": "PostalAddress",
+    streetAddress: "C N Palya",
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     addressCountry: "IN",

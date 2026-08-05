@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import OpenStatus from "@/components/OpenStatus";
-import { business, telLink, waLink } from "@/lib/business";
+import { business, mailLink, telLink, waLink } from "@/lib/business";
 import { products } from "@/lib/products";
 
 const half = Math.ceil(products.length / 2);
@@ -57,8 +57,16 @@ export default function Footer() {
               Water softening, filtration and pumping systems — supplied and
               installed across {business.city} since {business.establishedYear}.
             </p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-grey">
+              {business.addressLine2}
+            </p>
             <dl className="label-mono mt-5 space-y-1.5 text-grey">
               <div>GST {business.gst}</div>
+              <div>
+                <a href={mailLink()} className="link-draw hover:text-paper">
+                  {business.email}
+                </a>
+              </div>
               <div>IndiaMART verified supplier</div>
             </dl>
           </div>
@@ -69,7 +77,7 @@ export default function Footer() {
               {products.slice(0, half).map((p) => (
                 <li key={p.slug}>
                   <Link
-                    href={`/products/${p.slug}`}
+                    href={`/#product-${p.slug}`}
                     className="link-draw text-sm text-paper/85 hover:text-paper"
                   >
                     {p.name}
@@ -87,7 +95,7 @@ export default function Footer() {
               {products.slice(half).map((p) => (
                 <li key={p.slug}>
                   <Link
-                    href={`/products/${p.slug}`}
+                    href={`/#product-${p.slug}`}
                     className="link-draw text-sm text-paper/85 hover:text-paper"
                   >
                     {p.name}
@@ -101,17 +109,17 @@ export default function Footer() {
             <p className="label-mono text-grey">Elsewhere</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/photos" className="link-draw text-paper/85 hover:text-paper">
-                  Photos
+                <Link href="/#gallery" className="link-draw text-paper/85 hover:text-paper">
+                  Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="link-draw text-paper/85 hover:text-paper">
+                <Link href="/#about" className="link-draw text-paper/85 hover:text-paper">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="link-draw text-paper/85 hover:text-paper">
+                <Link href="/#contact" className="link-draw text-paper/85 hover:text-paper">
                   Contact
                 </Link>
               </li>

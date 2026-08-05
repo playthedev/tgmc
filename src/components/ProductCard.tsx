@@ -2,7 +2,6 @@
 
 import { useRef, type MouseEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import ProductGlyph from "@/components/ProductGlyph";
 import type { Product } from "@/lib/products";
@@ -11,15 +10,19 @@ import type { Product } from "@/lib/products";
  * The image drifts a few pixels against the pointer inside its frame, the code
  * label swaps for an arrow, and a vermillion rule wipes across the base. All
  * three are small; together they make the tile feel picked up rather than lit.
+ * Opens the product's detail in a modal (the site is one page, so there's
+ * nowhere else for it to navigate to).
  */
 export default function ProductCard({
   product,
   index,
+  onOpen,
 }: {
   product: Product;
   index?: number;
+  onOpen: (slug: string) => void;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -29,7 +32,7 @@ export default function ProductCard({
   const imgX = useTransform(sx, [-0.5, 0.5], [-14, 14]);
   const imgY = useTransform(sy, [-0.5, 0.5], [-10, 10]);
 
-  function onMove(e: MouseEvent<HTMLAnchorElement>) {
+  function onMove(e: MouseEvent<HTMLButtonElement>) {
     const el = ref.current;
     if (!el || window.matchMedia("(pointer: coarse)").matches) return;
     const rect = el.getBoundingClientRect();
@@ -43,12 +46,14 @@ export default function ProductCard({
   }
 
   return (
-    <Link
+    <button
       ref={ref}
-      href={`/products/${product.slug}`}
+      type="button"
+      id={`product-${product.slug}`}
+      onClick={() => onOpen(product.slug)}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="group relative flex h-full flex-col bg-paper transition-colors duration-500 hover:bg-paper-deep"
+      className="group relative flex h-full w-full scroll-mt-28 flex-col bg-paper text-left transition-colors duration-500 hover:bg-paper-deep"
     >
       <div className="relative aspect-[5/4] overflow-hidden border-b border-rule bg-paper-deep">
         {product.image ? (
@@ -58,7 +63,7 @@ export default function ProductCard({
               alt={product.name}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              className="scale-[1.06] object-contain p-8 transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.12]"
+              className="object-contain p-8 transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
             />
           </motion.div>
         ) : (
@@ -101,6 +106,6 @@ export default function ProductCard({
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100"
       />
-    </Link>
+    </button>
   );
 }

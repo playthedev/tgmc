@@ -9,12 +9,13 @@ import NavLink from "@/components/NavLink";
 import OpenStatus from "@/components/OpenStatus";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/photos", label: "Photos" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "#products", label: "Products" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ];
+
+const sectionIds = navLinks.map((l) => l.href.slice(1));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -24,6 +25,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -50,6 +52,28 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Single-page nav: highlight whichever section is nearest the middle of
+  // the viewport instead of matching a route.
+  useEffect(() => {
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <motion.header
@@ -68,7 +92,13 @@ export default function Header() {
           <div className="flex h-[var(--header-h)] items-center justify-between gap-6">
             <Link
               href="/"
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => {
+                setMenuOpen(false);
+                if (window.location.pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
               className="group flex shrink-0 items-center gap-3"
               aria-label={`${business.legalName} — home`}
             >
@@ -94,7 +124,12 @@ export default function Header() {
 
             <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
               {navLinks.map((link) => (
-                <NavLink key={link.href} href={link.href} label={link.label} />
+                <NavLink
+                  key={link.href}
+                  href={link.href}
+                  label={link.label}
+                  active={activeSection === link.href.slice(1)}
+                />
               ))}
             </nav>
 
