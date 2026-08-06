@@ -25,6 +25,8 @@ export type Product = {
   slug: string;
   name: string;
   code: string;
+  /** Short, punchy marketing line — what shows on the card and in the quick view. */
+  tagline: string;
   oneLiner: string;
   problem: string;
   howItWorks: HowStep[];
@@ -43,6 +45,7 @@ export const products: Product[] = [
     slug: "water-softeners",
     name: "Water Softeners",
     code: "WS-SERIES",
+    tagline: "Say goodbye to hard water, for good.",
     oneLiner: "Removes hardness salts before they scale your geyser, taps and skin.",
     problem:
       "Bengaluru borewell water commonly tests between 300–800 mg/l hardness — well above the 200 mg/l BIS acceptable limit. Left untreated, calcium and magnesium salts crystallise inside geysers and pipework, cutting heater life and pushing up electricity bills, while leaving hair dry and skin irritated after every bath.",
@@ -91,6 +94,7 @@ export const products: Product[] = [
     slug: "sand-filters",
     name: "Sand Filters",
     code: "SF-SERIES",
+    tagline: "Clean water starts with clear water.",
     oneLiner: "Strips turbidity, silt and suspended solids before they reach your softener or RO.",
     problem:
       "Borewell water in and around Bengaluru frequently carries fine sand, silt and iron sediment, especially after the monsoon. This turbidity clogs downstream softener resin and RO membranes, and leaves a visible residue in overhead tanks — a multi-media sand filter is the first line of defence in any treatment chain.",
@@ -137,6 +141,7 @@ export const products: Product[] = [
     slug: "drinking-ro-systems",
     name: "Drinking RO Systems",
     code: "RO-SERIES",
+    tagline: "Pure, safe drinking water — straight from the tap.",
     oneLiner: "Removes dissolved salts, nitrates and TDS to make borewell water safe to drink.",
     problem:
       "Many Bengaluru borewells return TDS readings well above 1,000 mg/l with elevated nitrates and fluoride in several pockets — far past the 500 mg/l BIS drinking-water limit. A properly sized RO system with remineralisation is the standard fix for households and offices drawing on borewell or tanker supply.",
@@ -189,6 +194,7 @@ export const products: Product[] = [
     slug: "heat-pumps",
     name: "Heat Pumps",
     code: "HP-SERIES",
+    tagline: "Hot water for a third of the running cost.",
     oneLiner: "Heats water using ambient air instead of an electric element — a fraction of the running cost.",
     problem:
       "Electric and gas geysers are the single biggest avoidable electricity cost in many Bengaluru households and guest-house operations. A heat pump moves heat from the surrounding air into the water instead of generating it resistively, typically cutting water-heating power draw to a third of a conventional geyser for the same litres delivered.",
@@ -236,6 +242,7 @@ export const products: Product[] = [
     slug: "pressure-pumps",
     name: "Pressure Pumps",
     code: "PP-SERIES",
+    tagline: "Full pressure, every tap, every floor.",
     oneLiner: "Boosts weak overhead-tank flow to a usable shower and tap pressure.",
     problem:
       "Gravity-fed overhead tanks in mid- and low-rise Bengaluru buildings frequently deliver weak, inconsistent pressure at upper-floor showers and top-floor units. A pressure booster pump restores consistent flow without re-plumbing the building.",
@@ -282,6 +289,7 @@ export const products: Product[] = [
     slug: "recirculation-pumps",
     name: "Re-circulation Pumps",
     code: "RC-SERIES",
+    tagline: "Hot water on tap, instantly — no more waiting.",
     oneLiner: "Keeps hot water ready at every tap instead of running it cold before it warms up.",
     problem:
       "In villas and larger apartments with long pipe runs from the geyser or heat pump to bathrooms, users routinely waste several litres of water waiting for hot water to arrive — a re-circulation pump keeps the hot water loop primed so it's instant at the tap.",
@@ -322,6 +330,7 @@ export const products: Product[] = [
     slug: "solar-water-heating",
     name: "Solar Water Heating",
     code: "SWH-SERIES",
+    tagline: "Free hot water, courtesy of the sun.",
     oneLiner: "Uses rooftop sun to heat water for free most of the year — backup element for cloudy days.",
     problem:
       "Bengaluru gets strong, consistent sun for most of the year, making solar water heating one of the fastest-payback upgrades available for villas, apartment blocks and guest houses looking to cut water-heating electricity bills.",
@@ -369,6 +378,7 @@ export const products: Product[] = [
     slug: "solar-heat-pump-hybrid",
     name: "Solar + Heat Pump Hybrid Systems",
     code: "SHP-SERIES",
+    tagline: "Guaranteed hot water, rain or shine.",
     oneLiner: "Combines solar collectors with a heat pump backup so hot water is guaranteed, monsoon or shine.",
     problem:
       "Pure solar systems fall short on consecutive overcast days through Bengaluru's monsoon months; a hybrid system pairs solar collectors with a heat pump backup instead of a resistive element, so the shortfall is still met efficiently rather than by an expensive electric coil.",
@@ -411,6 +421,7 @@ export const products: Product[] = [
     slug: "water-level-controllers",
     name: "Water Level Controllers",
     code: "WLC-SERIES",
+    tagline: "Never overflow. Never run dry.",
     oneLiner: "Starts and stops your sump motor automatically — no more overflowing or dry-running tanks.",
     problem:
       "Manually switching sump motors leads to two costly failure modes: overhead tanks overflowing and wasting pumped water, or sumps running dry and burning out motor windings. An automatic level controller removes the guesswork entirely.",
@@ -451,6 +462,7 @@ export const products: Product[] = [
     slug: "sump-motors",
     name: "Sump Motors",
     code: "SM-SERIES",
+    tagline: "The push your water supply needs.",
     oneLiner: "Moves water from your underground sump to the overhead tank, sized to your building's height and demand.",
     problem:
       "An undersized sump motor struggles to fill overhead tanks during peak morning and evening demand, while an oversized one wastes power and shortens its own service life through excess wear — correct sizing against total dynamic head is the difference.",
@@ -491,6 +503,7 @@ export const products: Product[] = [
     slug: "water-coolers",
     name: "Water Coolers",
     code: "WC-SERIES",
+    tagline: "Cold, clean water — always on tap.",
     oneLiner: "Chilled, filtered drinking water on tap — for offices, schools and common areas.",
     problem:
       "Shared drinking points in offices, schools and apartment common areas need water that's both purified and cold on demand, without everyone queuing at a single RO tap. A dedicated cooler with built-in RO/UV purification and chilling solves both problems in one unit.",
@@ -538,6 +551,7 @@ export const products: Product[] = [
     slug: "water-purification-plants",
     name: "Water Purification Plants",
     code: "WPP-SERIES",
+    tagline: "Industrial-scale purity, built to spec.",
     oneLiner: "Industrial-scale RO, DM and mineral water plants for factories, hotels and bottling.",
     problem:
       "Commercial kitchens, hotels, factories and bottling operations need treated water measured in thousands of litres per hour, not tens — at a consistent, documented quality. That calls for a skid-mounted plant with staged pre-treatment, sized membranes and proper instrumentation, not a scaled-up domestic purifier.",
@@ -585,6 +599,7 @@ export const products: Product[] = [
     slug: "safety-nets",
     name: "Safety Nets & Netting",
     code: "SN-SERIES",
+    tagline: "Protection that blends into the background.",
     oneLiner: "Bird, pigeon, balcony, cricket and coconut tree nets — supplied and installed.",
     problem:
       "Pigeons fouling balconies and AC ledges, open shafts and terraces that need fall protection, and coconut palms dropping fruit over parking and walkways are all everyday Bengaluru building problems. Correctly specified HDPE or nylon netting, properly anchored, solves each of them.",

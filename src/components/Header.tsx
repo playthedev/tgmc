@@ -8,14 +8,22 @@ import { business, telLink, waLink } from "@/lib/business";
 import NavLink from "@/components/NavLink";
 import OpenStatus from "@/components/OpenStatus";
 
+// Anchors are rooted at "/" so they still resolve back to the homepage
+// section when clicked from another route (e.g. /gallery) — a bare "#products"
+// would resolve relative to the current path instead, breaking navigation there.
 const navLinks = [
-  { href: "#products", label: "Products" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#products", label: "Products" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-const sectionIds = navLinks.map((l) => l.href.slice(1));
+const sectionIdOf = (href: string) => href.split("#")[1];
+
+// Only in-page anchors participate in scroll-spy — "/gallery" is its own route.
+const sectionIds = navLinks
+  .filter((l) => l.href.includes("#"))
+  .map((l) => sectionIdOf(l.href));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -128,20 +136,21 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   label={link.label}
-                  active={activeSection === link.href.slice(1)}
+                  active={activeSection === sectionIdOf(link.href)}
                 />
               ))}
             </nav>
 
             <div className="hidden items-center gap-5 lg:flex">
-              <OpenStatus />
-              <span className="h-4 w-px bg-rule-strong" />
+              
+              
               <a
                 href={telLink()}
                 className="link-draw font-mono text-sm text-ink transition-colors hover:text-accent"
               >
                 {business.phoneDisplay}
               </a>
+              <span className="h-4 w-px bg-rule-strong" />
               <a
                 href={waLink(
                   "Hi, I'd like to enquire about your water treatment products."

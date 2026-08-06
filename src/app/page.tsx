@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import StatCounter from "@/components/StatCounter";
@@ -9,16 +11,12 @@ import WaterField from "@/components/WaterField";
 import HardnessScale from "@/components/HardnessScale";
 import MagneticButton from "@/components/MagneticButton";
 import ProcessScroll from "@/components/ProcessScroll";
-import SoftenerSequence from "@/components/SoftenerSequence";
 import OpenStatus from "@/components/OpenStatus";
 import ContactEnquiry from "@/components/ContactEnquiry";
 import ServiceAreaPanel from "@/components/ServiceAreaPanel";
-import PhotoGallery from "@/components/PhotoGallery";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { business, mailLink, telLink, waLink } from "@/lib/business";
-import { products, getProduct } from "@/lib/products";
-import { catalogCount } from "@/lib/catalog";
-import { photoGroups, photoCategories, photoCount } from "@/lib/photos";
+import { photoPreview, photoCount } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Water Softener Dealers & Installers in Bengaluru",
@@ -28,108 +26,38 @@ export const metadata: Metadata = {
 };
 
 const benefits = [
-  {
-    title: "Softer skin & hair",
-    body: "No mineral film left behind after every wash — soap rinses clean instead of sitting on the skin.",
-  },
-  {
-    title: "Appliances last longer",
-    body: "Geysers, taps and pipework stay free of the scale that quietly shortens their working life.",
-  },
-  {
-    title: "Lower water-heating bills",
-    body: "A scaled heating element works harder for the same result — softened water cuts that waste.",
-  },
-  {
-    title: "Soap & detergent go further",
-    body: "Soft water lets soap foam properly instead of fighting dissolved calcium and magnesium.",
-  },
-  {
-    title: "No white crust on fixtures",
-    body: "Taps, shower glass and steel sinks stay clear instead of clouding with mineral deposit.",
-  },
-  {
-    title: "Looks after itself",
-    body: "Automatic brine regeneration means the system recharges on a cycle — nothing to remember.",
-  },
-] as const;
+  "Softer skin & hair",
+  "Longer-lasting appliances",
+  "Lower water-heating bills",
+  "Less soap & detergent",
+  "No mineral crust on fixtures",
+  "Looks after itself",
+];
 
 const registeredDetails: [string, string][] = [
-  ["Legal name", business.legalName],
-  ["Legal status", business.legalStatus],
-  ["Nature of business", business.natureOfBusiness],
-  ["Established", String(business.establishedYear)],
-  ["CEO", business.ceo],
-  ["Team size", business.teamSize],
-  ["Banker", business.banker],
   ["GST", business.gst],
-  ["Marketplace status", "IndiaMART Verified Supplier"],
+  ["Established", String(business.establishedYear)],
   ["Rating", `${business.rating}★ (${business.reviewCount} reviews)`],
-  ["Address", business.addressLine2],
   ["Phone", business.phoneDisplay],
   ["Email", business.email],
-];
-
-const principles = [
-  {
-    title: "Quote before we test",
-    body: "Hardness, TDS and pressure vary block to block, sometimes street to street, across Bengaluru. A number given over the phone before anyone has seen your water is a guess dressed up as a price.",
-  },
-  {
-    title: "Subcontract the installation",
-    body: "Fitting and plumbing integration is done by our own technicians. The person who sized your system is the person accountable for how it performs once it's on the wall.",
-  },
-  {
-    title: "Disappear after the sale",
-    body: "Resin recharge, membrane replacement, motor servicing and annual maintenance — we support what we install, for individual homes and apartment communities alike.",
-  },
-];
-
-const nextSteps = [
-  {
-    title: "We call you back",
-    body: "Usually the same working day. We'll ask a few questions about the building and what the water is doing.",
-  },
-  {
-    title: "We test on site",
-    body: "Hardness, TDS and pressure measured at your own inlet. No charge, no obligation to buy anything.",
-  },
-  {
-    title: "You get a real quote",
-    body: "Sized to the reading, itemised, with the installation scope written down — not a headline number.",
-  },
 ];
 
 const faqItems: FaqItem[] = [
   {
     question: "How do you decide what size system I need?",
-    answer:
-      "We test hardness, TDS and pressure at your own inlet before quoting anything — those readings vary block to block across Bengaluru, so a number given over the phone before anyone has seen your water is a guess, not a quote.",
+    answer: "We test your water on site first — the size follows the reading, not a price list.",
   },
   {
-    question: "Who actually does the installation?",
-    answer:
-      "Our own technicians — not a subcontractor handed the job on the morning. The person who sizes your system is accountable for how it performs once it's fitted.",
+    question: "Who does the installation?",
+    answer: "Our own technicians, every time — not a subcontractor.",
   },
   {
-    question: "What if something goes wrong after it's installed?",
-    answer:
-      "Call us. We work to a 24-hour response window across Bengaluru and support resin recharge, membrane replacement, motor servicing and annual maintenance on everything we install.",
+    question: "What if something goes wrong after?",
+    answer: "Call us. We work to a 24-hour response window across Bengaluru.",
   },
   {
-    question: "Do you install outside the areas listed on this page?",
-    answer:
-      "Being off the list doesn't mean no — it covers most of the city. Call and ask; we very likely still come.",
-  },
-  {
-    question: "What's the warranty on the equipment?",
-    answer:
-      "It depends on the equipment — typically 1–5 years across vessels, resin, tanks and compressors depending on the line. Exact terms for your model are confirmed with your quote.",
-  },
-  {
-    question: "How do I actually get a price?",
-    answer:
-      "Call, WhatsApp or send an enquiry below. We call back — usually the same working day — test your water on site at no charge, then send an itemised quote with the installation scope written down.",
+    question: "Do you cover my area?",
+    answer: "Probably — we cover most of Bengaluru. Call and ask.",
   },
 ];
 
@@ -179,8 +107,7 @@ export default function HomePage() {
               <Reveal delayMs={650}>
                 <p className="lede mt-8 max-w-xl text-grey">
                   Softeners, sand filters, drinking RO, heat pumps and pumping
-                  equipment — tested at your inlet, sized to the reading, and
-                  fitted by our own team.
+                  equipment — sized to your water, fitted by our own team.
                 </p>
               </Reveal>
 
@@ -261,14 +188,10 @@ export default function HomePage() {
             <div className="md:col-span-9">
               <Reveal variant="mask">
                 <p className="text-[clamp(1.375rem,1rem+1.5vw,2.25rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
-                  Left untreated, hardness salts scale your geyser and pipework
-                  from the inside, cut heater life, dry out hair and skin, and
-                  quietly add to the water-heating bill every month. It is
-                  fixable —{" "}
+                  Hard water damages your skin, your geyser and your bill —{" "}
                   <span className="serif-em text-accent">
-                    with equipment sized to your water,
-                  </span>{" "}
-                  not a one-size-fits-all box.
+                    and it&apos;s fixable.
+                  </span>
                 </p>
               </Reveal>
 
@@ -276,70 +199,80 @@ export default function HomePage() {
                 <HardnessScale />
               </div>
 
-              <div className="mt-16">
-                <p className="label-mono text-grey">What softening actually gets you</p>
-                <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {benefits.map((b, i) => (
-                    <Reveal key={b.title} delayMs={i * 60}>
-                      <h3 className="text-base font-semibold tracking-[-0.01em] text-ink">
-                        {b.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-grey">
-                        {b.body}
-                      </p>
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
+              <ul className="mt-10 flex flex-wrap gap-2">
+                {benefits.map((b, i) => (
+                  <Reveal as="li" key={b} delayMs={i * 40}>
+                    <span className="label-mono block border border-rule-strong px-3.5 py-2 text-ink">
+                      {b}
+                    </span>
+                  </Reveal>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── HOW A SOFTENER WORKS ─────────────────────────────────────────── */}
-      {(() => {
-        const softener = getProduct("water-softeners");
-        return softener ? <SoftenerSequence steps={softener.howItWorks} /> : null;
-      })()}
-
       {/* ── 02 WHAT WE SUPPLY ────────────────────────────────────────────── */}
       <section id="products" className="scroll-mt-20 border-b border-rule">
         <div className="container-grid py-20 md:py-28">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="label-mono text-grey">
-                02 / What we supply — {products.length} categories, {catalogCount} models in stock
-              </p>
-              <h2 className="display-md mt-4 max-w-xl text-ink">
-                Every stage of the chain,{" "}
-                <span className="serif-em text-aqua">borewell to tap.</span>
-              </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-grey">
-                Tap any product for specs, how it works, the real models we
-                stock with listed prices, and typical building applications.
-              </p>
-            </div>
+          <div className="mb-12">
+            <p className="label-mono text-grey">02 / What we supply</p>
+            <h2 className="display-md mt-4 max-w-xl text-ink">
+              Every stage of the chain,{" "}
+              <span className="serif-em text-aqua">borewell to tap.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-grey">
+              Tap any product for photos, pricing and key specs.
+            </p>
           </div>
 
           <ProductsSection />
         </div>
       </section>
 
-      {/* ── GALLERY ───────────────────────────────────────────────────────── */}
+      {/* ── GALLERY (preview) ────────────────────────────────────────────── */}
       <section id="gallery" className="scroll-mt-20 border-b border-rule">
         <div className="container-grid py-20 md:py-28">
-          <p className="label-mono text-grey">Gallery</p>
-          <h2 className="display-md mt-4 max-w-xl text-ink">
-            {photoCount} real product photos,{" "}
-            <span className="serif-em text-aqua">straight from our catalog.</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-grey">
-            Every image here is pulled from our IndiaMART catalog — the same
-            models we quote, supply and install. Filter by category, tap to
-            enlarge, enquire straight from the photo.
-          </p>
-          <div className="mt-12">
-            <PhotoGallery groups={photoGroups} categories={photoCategories} />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="label-mono text-grey">Gallery</p>
+              <h2 className="display-md mt-4 max-w-xl text-ink">
+                The products,{" "}
+                <span className="serif-em text-aqua">in real photos.</span>
+              </h2>
+            </div>
+            <Link
+              href="/gallery"
+              className="btn btn-ghost shrink-0"
+            >
+              View all {photoCount} photos →
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            {photoPreview.map((photo, i) => (
+              <Reveal key={photo.key} delayMs={i * 40}>
+                <Link
+                  href="/gallery"
+                  aria-label={`View full gallery — ${photo.category}`}
+                  className="group relative block aspect-square overflow-hidden border border-rule bg-paper-deep transition-colors duration-300 hover:border-rule-strong"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    sizes="(min-width: 768px) 20vw, 33vw"
+                    className="object-contain p-4 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-ink/85 px-3 py-2 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0">
+                    <span className="block truncate text-xs font-medium text-paper">
+                      {photo.category}
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -374,27 +307,19 @@ export default function HomePage() {
               <p className="label-mono text-grey">About TGMC</p>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-grey">
                 A Bengaluru supply and installation team, not a resale
-                middleman — every system sized against an actual water test,
-                then installed and serviced by us.
+                middleman.
               </p>
             </div>
 
             <div className="md:col-span-8 md:col-start-5">
-              {/* DRAFT — attributed to a real, named person; confirm wording
-                  with V. Lokeshappa before this goes live. */}
               <Reveal variant="mask">
-                <blockquote>
-                  <p className="text-[clamp(1.25rem,0.95rem+1.2vw,1.875rem)] font-medium leading-[1.42] tracking-[-0.02em] text-ink">
-                    We started in 2021 because too much of what gets sold in
-                    this city is a standard box fitted to water nobody
-                    measured. That hasn&apos;t changed and neither have we:
-                    test the water first, size the system to what the test
-                    actually says, and stay reachable after the invoice is
-                    paid. If something we installed isn&apos;t doing its job,
-                    I would rather hear about it from you than read about it
-                    somewhere else.
-                  </p>
-                </blockquote>
+                <p className="text-[clamp(1.25rem,0.95rem+1.2vw,1.875rem)] font-medium leading-[1.42] tracking-[-0.02em] text-ink">
+                  We test the water first, size the system to match, and stay
+                  reachable{" "}
+                  <span className="serif-em text-accent">
+                    after the invoice is paid.
+                  </span>
+                </p>
               </Reveal>
 
               <Reveal delayMs={220}>
@@ -409,38 +334,8 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              <ol className="mt-16">
-                {principles.map((item, i) => (
-                  <Reveal
-                    as="li"
-                    key={item.title}
-                    delayMs={i * 90}
-                    className="border-b border-rule py-8 first:pt-0"
-                  >
-                    <div className="flex gap-6">
-                      <span className="tnum label-mono shrink-0 pt-1.5 text-accent">
-                        0{i + 1}
-                      </span>
-                      <div>
-                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink line-through decoration-accent decoration-2 md:text-2xl">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 max-w-xl leading-relaxed text-grey">
-                          {item.body}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
-
               <Reveal variant="mask" delayMs={90}>
-                <div className="mt-4 border border-rule-strong bg-paper">
-                  <div className="border-b border-rule-strong bg-paper-deep px-5 py-3.5">
-                    <span className="label-mono text-grey">
-                      Registered business details
-                    </span>
-                  </div>
+                <div className="mt-10 border border-rule-strong bg-paper">
                   <dl className="divide-y divide-rule">
                     {registeredDetails.map(([k, v]) => (
                       <div
@@ -457,19 +352,16 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              <p className="mt-6 max-w-xl text-sm leading-relaxed text-grey">
-                Everything above is checkable. If a supplier won&apos;t show
-                you their registration, that itself is the answer. See the
-                rating and review count for yourself on{" "}
+              <p className="mt-5 text-sm leading-relaxed text-grey">
+                Verified on{" "}
                 <a
                   href={business.indiamartUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-draw font-mono text-ink"
                 >
-                  our IndiaMART profile ↗
+                  IndiaMART ↗
                 </a>
-                .
               </p>
             </div>
           </div>
@@ -497,8 +389,7 @@ export default function HomePage() {
             <div className="md:col-span-3">
               <p className="label-mono text-grey">05 / Service coverage</p>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-grey">
-                Installation and after-sales service across Bengaluru, including
-                these areas. Not listed? Call and ask — we very likely still come.
+                Not listed? Call and ask — we very likely still come.
               </p>
             </div>
 
@@ -534,11 +425,6 @@ export default function HomePage() {
                 accent="within the day."
                 className="display-md text-ink"
               />
-              <p className="max-w-sm text-sm leading-relaxed text-grey">
-                Price depends on water quality, building height and demand. We
-                quote after a quick site or phone assessment — never off a
-                generic list.
-              </p>
 
               <Reveal variant="mask">
                 <div className="border border-rule-strong bg-paper">
@@ -626,32 +512,6 @@ export default function HomePage() {
 
             <div className="md:col-span-6 md:col-start-7">
               <ContactEnquiry />
-
-              <div className="mt-12 border-t border-rule pt-8">
-                <p className="label-mono text-grey">What happens next</p>
-                <ol className="mt-6">
-                  {nextSteps.map((step, i) => (
-                    <Reveal
-                      as="li"
-                      key={step.title}
-                      delayMs={i * 90}
-                      className="flex gap-5 border-b border-rule py-5 last:border-b-0"
-                    >
-                      <span className="tnum label-mono shrink-0 pt-1 text-accent">
-                        0{i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-semibold tracking-[-0.01em] text-ink">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-grey">
-                          {step.body}
-                        </p>
-                      </div>
-                    </Reveal>
-                  ))}
-                </ol>
-              </div>
             </div>
           </div>
         </div>

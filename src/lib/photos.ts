@@ -781,3 +781,20 @@ export const photoCount = photoGroups.reduce(
   (sum, group) => sum + group.images.length,
   0
 );
+
+export type PreviewPhoto = {
+  key: string;
+  src: string;
+  title: string;
+  category: PhotoCategory;
+};
+
+/**
+ * One representative photo per category — the trimmed-down set shown on the
+ * homepage. The full library (`photoGroups`) lives on the dedicated
+ * `/gallery` page instead of loading all `photoCount` images on the front page.
+ */
+export const photoPreview: PreviewPhoto[] = photoCategories.map((category) => {
+  const group = photoGroups.find((g) => g.category === category)!;
+  return { key: group.slug, src: group.images[0], title: group.title, category };
+});

@@ -109,7 +109,7 @@ export default function Footer() {
             <p className="label-mono text-grey">Elsewhere</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/#gallery" className="link-draw text-paper/85 hover:text-paper">
+                <Link href="/gallery" className="link-draw text-paper/85 hover:text-paper">
                   Gallery
                 </Link>
               </li>

@@ -9,22 +9,22 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const steps = [
   {
     title: "We test your water first",
-    body: "Hardness, TDS and turbidity are measured at your own inlet before anything is quoted. Every number that follows — resin volume, membrane count, media grade — comes off that test, not off a price list.",
+    body: "Measured at your inlet, before anything is quoted.",
     meta: "On site · same visit",
   },
   {
     title: "The system is sized to the reading",
-    body: "Undersizing is the single most common reason a softener disappoints. We size against your measured hardness and your peak simultaneous demand, and we say so when a smaller unit will do.",
+    body: "Not guessed, not a generic box.",
     meta: "Sizing calculation",
   },
   {
     title: "Our own team installs it",
-    body: "Sequence matters: sediment first, then softening, then drinking-water treatment. The people who sized it are the people who fit it — not a plumber meeting your building for the first time that morning.",
+    body: "The people who sized it are the people who fit it.",
     meta: "Supply & installation",
   },
   {
     title: "Service is scheduled, not reactive",
-    body: "Regeneration settings, media condition and pump pressure get checked on a cycle. When something does fail, we work to a 24-hour response window across Bengaluru.",
+    body: "And a 24-hour response window when something fails.",
     meta: "24-hour response",
   },
 ];

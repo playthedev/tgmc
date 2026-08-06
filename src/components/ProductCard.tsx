@@ -96,8 +96,8 @@ export default function ProductCard({
         <h3 className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-ink">
           {product.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-grey">
-          {product.oneLiner}
+        <p className="serif-em mt-2 text-base text-accent">
+          {product.tagline}
         </p>
       </div>
 
